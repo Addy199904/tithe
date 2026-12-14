@@ -1,0 +1,42 @@
+
+TITHE vs OLMoE-IQ3_M-profile.gguf
+  ARC-Easy        490 vs  462  better  43 worse  15  p=0.00031
+  ARC-Challenge   616 vs  589  better  80 worse  53  p=0.024
+  MMLU            695 vs  658  better 110 worse  73  p=0.0076
+  HellaSwag       306 vs  233  better 105 worse  32  p=2.9e-10
+  GSM8K           138 vs  132  better  18 worse  12  p=0.36
+  HumanEval        54 vs   55  better  13 worse  14  p=1
+  C++              18 vs   21  better  10 worse  13  p=0.68
+  Java             20 vs   20  better   6 worse   6  p=1
+  coding (HumanEval+C++ +Java)   n=263   92 vs   96  better  29 worse  33  p=0.7
+  writing (coding+GSM8K)         n=455  230 vs  228  better  47 worse  45  p=0.92
+  quizzes                        n=3600 2107 vs 1942  better 338 worse 173  p=2.5e-13
+  all quizzes and writing        n=4055 2337 vs 2170  better 385 worse 218  p=1e-11
+
+TITHE vs OLMoE-1B-7B-0125-Instruct.i1-IQ3_M.gguf
+  ARC-Easy        490 vs  469  better  40 worse  19  p=0.0086
+  ARC-Challenge   616 vs  580  better  82 worse  46  p=0.0019
+  MMLU            695 vs  661  better 123 worse  89  p=0.023
+  HellaSwag       306 vs  253  better  84 worse  31  p=8e-07
+  GSM8K           138 vs  127  better  24 worse  13  p=0.099
+  HumanEval        54 vs   53  better  12 worse  11  p=1
+  C++              18 vs   21  better   8 worse  11  p=0.65
+  Java             20 vs   19  better   6 worse   5  p=1
+  coding (HumanEval+C++ +Java)   n=263   92 vs   93  better  26 worse  27  p=1
+  writing (coding+GSM8K)         n=455  230 vs  220  better  50 worse  40  p=0.34
+  quizzes                        n=3600 2107 vs 1963  better 329 worse 185  p=2.2e-10
+  all quizzes and writing        n=4055 2337 vs 2183  better 379 worse 225  p=3.9e-10
+
+TITHE vs OLMoE-Q4_K_M-profile.gguf
+  ARC-Easy        490 vs  475  better  27 worse  12  p=0.024
+  ARC-Challenge   616 vs  600  better  58 worse  42  p=0.13
+  MMLU            695 vs  694  better  72 worse  71  p=1
+  HellaSwag       306 vs  308  better  26 worse  28  p=0.89
+  GSM8K           138 vs  138  better  18 worse  18  p=1
+  HumanEval        54 vs   56  better   8 worse  10  p=0.81
+  C++              18 vs   17  better   8 worse   7  p=1
+  Java             20 vs   20  better   8 worse   8  p=1
+  coding (HumanEval+C++ +Java)   n=263   92 vs   93  better  24 worse  25  p=1
+  writing (coding+GSM8K)         n=455  230 vs  231  better  42 worse  43  p=1
+  quizzes                        n=3600 2107 vs 2077  better 183 worse 153  p=0.11
+  all quizzes and writing        n=4055 2337 vs 2308  better 225 worse 196  p=0.17

@@ -1,0 +1,21 @@
+TITHE against h-IQ2_XXS.gguf
+
+  ARC-Easy        494 vs  542 of  600  TITHE better  24, worse  72, p=9.7e-07  SIGNIFICANTLY WORSE
+  ARC-Challenge   749 vs  778 of 1000  TITHE better  84, worse 113, p=0.046  SIGNIFICANTLY WORSE
+  MMLU            716 vs  782 of 1400  TITHE better 135, worse 201, p=0.00038  SIGNIFICANTLY WORSE
+  HellaSwag       398 vs  416 of  600  TITHE better  48, worse  66, p=0.11
+  GSM8K           144 vs  144 of  192  TITHE better  27, worse  27, p=1
+  HumanEval        50 vs  120 of  163  TITHE better   9, worse  79, p=4.2e-15  SIGNIFICANTLY WORSE
+  C++              32 vs   42 of   50  TITHE better   2, worse  12, p=0.013  SIGNIFICANTLY WORSE
+  Java             24 vs   45 of   50  TITHE better   2, worse  23, p=1.9e-05  SIGNIFICANTLY WORSE
+
+  all tests together 2607 vs 2869, better 331, worse 593, p=5.4e-18
+  coding together    106 vs 207, better 13, worse 114, p=2.5e-21
+
+Pass mark:
+  NOT met  loss at most 2/3 of the rival's: 0.2488 against 0.2401 (1.04 times)
+  NOT met  no test significantly worse: ARC-Easy, ARC-Challenge, MMLU, HumanEval, C++, Java
+  NOT met  all tests together significantly better
+  NOT met  coding (263 tasks) significantly better
+
+VERDICT: NOT PASSED (stop and talk, as the checklist says)

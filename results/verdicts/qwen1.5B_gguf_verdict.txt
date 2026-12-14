@@ -1,0 +1,56 @@
+
+TITHE vs r-IQ2_M-words4.gguf
+  ARC-Easy        438 vs  404  better  87 worse  53  p=0.0051
+  ARC-Challenge   538 vs  475  better 188 worse 125  p=0.00044
+  MMLU            593 vs  568  better 208 worse 183  p=0.22
+  HellaSwag       257 vs  220  better 134 worse  97  p=0.018
+  GSM8K           109 vs   81  better  41 worse  13  p=0.00018
+  HumanEval       117 vs   75  better  46 worse   4  p=4.5e-10
+  C++              36 vs   16  better  21 worse   1  p=1.1e-05
+  Java             37 vs   29  better  12 worse   4  p=0.077
+  coding (HumanEval+C++ +Java)   n=263  190 vs  120  better  79 worse   9  p=4.2e-15
+  writing (coding+GSM8K)         n=455  299 vs  201  better 120 worse  22  p=1.6e-17
+  quizzes                        n=3600 1826 vs 1667  better 617 worse 458  p=1.4e-06
+  all quizzes and writing        n=4055 2125 vs 1868  better 737 worse 480  p=1.8e-13
+
+TITHE vs r-IQ2_S.gguf
+  ARC-Easy        438 vs  297  better 166 worse  25  p=9.9e-27
+  ARC-Challenge   538 vs  403  better 221 worse  86  p=7.5e-15
+  MMLU            593 vs  476  better 291 worse 174  p=6.4e-08
+  HellaSwag       257 vs  197  better 157 worse  97  p=0.0002
+  GSM8K           109 vs   75  better  47 worse  13  p=1.2e-05
+  HumanEval       117 vs   66  better  56 worse   5  p=5.6e-12
+  C++              36 vs   24  better  17 worse   5  p=0.017
+  Java             37 vs   32  better  11 worse   6  p=0.33
+  coding (HumanEval+C++ +Java)   n=263  190 vs  122  better  84 worse  16  p=2.6e-12
+  writing (coding+GSM8K)         n=455  299 vs  197  better 131 worse  29  p=1.1e-16
+  quizzes                        n=3600 1826 vs 1373  better 835 worse 382  p=2.8e-39
+  all quizzes and writing        n=4055 2125 vs 1570  better 966 worse 411  p=8.5e-52
+
+TITHE vs r-IQ4_XS.gguf
+  ARC-Easy        438 vs  468  better  13 worse  43  p=7.3e-05
+  ARC-Challenge   538 vs  572  better  46 worse  80  p=0.0031
+  MMLU            593 vs  640  better  95 worse 142  p=0.0027
+  HellaSwag       257 vs  268  better  61 worse  72  p=0.39
+  GSM8K           109 vs  112  better  13 worse  16  p=0.71
+  HumanEval       117 vs  117  better  10 worse  10  p=1
+  C++              36 vs   32  better   8 worse   4  p=0.39
+  Java             37 vs   41  better   5 worse   9  p=0.42
+  coding (HumanEval+C++ +Java)   n=263  190 vs  190  better  23 worse  23  p=1
+  writing (coding+GSM8K)         n=455  299 vs  302  better  36 worse  39  p=0.82
+  quizzes                        n=3600 1826 vs 1948  better 215 worse 337  p=2.3e-07
+  all quizzes and writing        n=4055 2125 vs 2250  better 251 worse 376  p=6.8e-07
+
+TITHE vs original
+  ARC-Easy        438 vs  451  better  21 worse  34  p=0.1
+  ARC-Challenge   538 vs  556  better  31 worse  49  p=0.057
+  MMLU            593 vs  621  better  56 worse  84  p=0.022
+  HellaSwag       257 vs  263  better  43 worse  49  p=0.6
+  GSM8K           109 vs  124  better   4 worse  19  p=0.0026
+  HumanEval       117 vs  119  better   8 worse  10  p=0.81
+  C++              36 vs   33  better   7 worse   4  p=0.55
+  Java             37 vs   40  better   4 worse   7  p=0.55
+  coding (HumanEval+C++ +Java)   n=263  190 vs  192  better  19 worse  21  p=0.87
+  writing (coding+GSM8K)         n=455  299 vs  316  better  23 worse  40  p=0.043
+  quizzes                        n=3600 1826 vs 1891  better 151 worse 216  p=0.00081
+  all quizzes and writing        n=4055 2125 vs 2207  better 174 worse 256  p=9e-05

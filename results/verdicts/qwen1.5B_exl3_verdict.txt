@@ -1,0 +1,21 @@
+TITHE against q-b2.27-h4-e3.exl3
+
+  ARC-Easy        438 vs  409 of  600  TITHE better  76, worse  47, p=0.011  significantly better
+  ARC-Challenge   538 vs  493 of 1000  TITHE better 154, worse 109, p=0.0066  significantly better
+  MMLU            593 vs  558 of 1400  TITHE better 214, worse 179, p=0.086
+  HellaSwag       257 vs  249 of  600  TITHE better  91, worse  83, p=0.6
+  GSM8K           109 vs   90 of  192  TITHE better  31, worse  12, p=0.0054  significantly better
+  HumanEval       117 vs   81 of  163  TITHE better  40, worse   4, p=1.7e-08  significantly better
+  C++              36 vs   28 of   50  TITHE better  12, worse   4, p=0.077
+  Java             37 vs   37 of   50  TITHE better   8, worse   8, p=1
+
+  all tests together 2125 vs 1945, better 626, worse 446, p=4.3e-08
+  coding together    190 vs 146, better 60, worse 16, p=3.9e-07
+
+Pass mark:
+  met      loss at most 2/3 of the rival's: 0.0253 against 0.1190 (0.21 times)
+  met      no test significantly worse
+  met      all tests together significantly better
+  met      coding (263 tasks) significantly better
+
+VERDICT: PASSED

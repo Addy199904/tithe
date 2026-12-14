@@ -1,0 +1,23 @@
+HARDER ROUND, 7B: rules fixed BEFORE anything runs (14 December 2026, about 15:40 IST, mentor's decision at the user's request)
+
+Why: the 7B GGUF verdict at 2.8 GB was NOT PASSED. Three of the four marks were met, but coding tied
+(228 vs 230 of 263, p=0.86). The likely reason is that both files are near the original's coding ceiling.
+This round tests at a size where neither should be. It is a second chance decided after seeing a result,
+so its rules are written down here first and are not changed afterwards.
+
+1. TITHE file: Qwen2.5-Coder-7B-Instruct, profile english-code, --times 7 (the compressor forecast about 2176 MB),
+   default settings otherwise. Output: out/Qwen2.5-Coder-7B-Instruct-7x.tithe. The 5.5x file stays as it is.
+2. Rival: the GGUF with the LOWEST profile loss within +-5% of the TITHE file's real size, chosen from the loss
+   tests only, before any full test. Made with the same profile importance matrix as round 1.
+   Candidates (fixed now): IQ2_XXS, IQ2_XS, IQ1_M, IQ2_S-words2, IQ2_S-out3-words2, IQ2_XS-words3, IQ2_XS-words4,
+   IQ2_XS-out4, IQ2_XXS-words3, IQ2_XXS-words4, IQ2_XXS-out6, IQ2_XXS-out6-words4.
+   If no candidate falls in the window: stop and report. The window is not widened.
+3. Tests: the same as every round (text, quiz, maths, python, compile, answers), the same questions, on this PC.
+4. Pass mark: the same four parts, unchanged:
+   loss <= 2/3 of the rival's; no test significantly worse; all tests together significantly better;
+   coding (HumanEval + C++ + Java, 263 tasks) significantly better. Paired sign tests, p < 0.05.
+5. Outcome:
+   NOT PASSED -> the race stops. TITHE has not been shown better than GGUF on a 7B. Write up and propose
+                 low-stakes uses or stopping. No third round.
+   PASSED     -> EXL3 at this size next, under the same rules (decided then, not automatic).
+   Either way the 2.8 GB result stays on record as NOT PASSED; this round does not overwrite it.

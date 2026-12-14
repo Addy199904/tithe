@@ -1,0 +1,29 @@
+# Questions that every model answers in the test, always with its most likely next word.
+# The answers of the original and of each file are shown side by side in the report.
+# Add your own below: one question per block, blocks separated by a line with only --- on it.
+# A block in which every line starts with # is a note like this one and is skipped.
+# The original's answers are stored, so for a model that does not fit the card they are written only once.
+---
+Write a C++ function for Arduino that reads a 10k NTC thermistor on pin A0 and returns the temperature in degrees Celsius.
+---
+What does a watchdog timer do, and where in my firmware should I feed it?
+---
+Write a Python function that takes an NMEA GGA sentence and returns latitude and longitude in decimal degrees.
+---
+Write a Java method that returns the longest common prefix of an array of strings.
+---
+What is priority inversion in an RTOS, and how is it avoided?
+---
+This C function sometimes returns garbage. Why, and how do I fix it?
+
+```c
+char *sensor_name(int id) {
+    char buf[16];
+    snprintf(buf, sizeof buf, "sensor%d", id);
+    return buf;
+}
+```
+---
+Write a short, friendly email asking a supplier for the datasheet of a motor driver.
+---
+A train leaves at 14:35 and arrives at 17:10. How long does the trip take?

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TITHE chat</title>
+<style>
+:root { color-scheme:light dark; --bg:#f6f7f5; --panel:#fff; --ink:#1c211e; --dim:#5f6a64; --line:#dde2de; --accent:#0b6b50; --user:#e4efe9; --code:#eef1ef; --bad:#a3281c; }
+@media (prefers-color-scheme: dark) { :root { --bg:#131715; --panel:#1b201d; --ink:#e8ece9; --dim:#9aa69f; --line:#2d3531; --accent:#5cc3a0; --user:#22342d; --code:#101412; --bad:#f08a7d; } }
+* { box-sizing:border-box } html, body { height:100% }
+body { margin:0; display:flex; flex-direction:column; background:var(--bg); color:var(--ink); font:16px/1.55 "Segoe UI", system-ui, sans-serif }
+header { display:flex; gap:8px 24px; align-items:baseline; flex-wrap:wrap; padding:12px 20px; border-bottom:1px solid var(--line); background:var(--panel) }
+h1 { font-size:17px; margin:0; letter-spacing:.02em } #stats { color:var(--dim); font-size:14px; font-variant-numeric:tabular-nums; flex:1; min-width:240px }
+button { font:inherit; color:inherit; background:none; border:1px solid var(--line); border-radius:8px; padding:6px 12px; cursor:pointer } button:hover { border-color:var(--accent) } button:disabled { opacity:.5; cursor:default }
+button.main { background:var(--accent); border-color:var(--accent); color:var(--bg); font-weight:600 } :focus-visible { outline:2px solid var(--accent); outline-offset:2px }
+main { flex:1; overflow-y:auto; padding:24px 20px } #log { max-width:760px; margin:0 auto; display:flex; flex-direction:column; gap:20px }
+.u { align-self:flex-end; max-width:85%; background:var(--user); padding:10px 14px; border-radius:12px; white-space:pre-wrap; overflow-wrap:anywhere }
+.m { overflow-wrap:anywhere } .m p { margin:0 0 10px } .m pre { background:var(--code); border:1px solid var(--line); border-radius:8px; padding:12px; overflow-x:auto; font:14px/1.5 Consolas, monospace } .m pre { position:relative } .cp { position:absolute; top:6px; right:6px; padding:2px 10px; font:13px "Segoe UI", sans-serif; background:var(--panel) } .m code { font-family:Consolas, monospace; font-size:.92em } .m h3 { font-size:1.05em; margin:14px 0 6px } .m ul, .m ol { margin:0 0 10px; padding-left:24px }
+.m table { display:block; overflow-x:auto; border-collapse:collapse; margin:0 0 10px } .m th, .m td { border:1px solid var(--line); padding:4px 10px; text-align:left; vertical-align:top } .m .tx { font-family:Cambria, Georgia, serif; font-size:1.05em } .m hr { border:0; border-top:1px solid var(--line); margin:14px 0 }
+.m details { color:var(--dim); margin-bottom:10px; white-space:pre-wrap } .err { color:var(--bad) } #empty { color:var(--dim); text-align:center; margin-top:18vh }
+footer { border-top:1px solid var(--line); background:var(--panel); padding:12px 20px } form { max-width:760px; margin:0 auto } textarea { width:100%; resize:none; font:inherit; color:inherit; background:var(--bg); border:1px solid var(--line); border-radius:10px; padding:10px 12px; max-height:200px }
+.row { display:flex; gap:10px; align-items:center; margin-top:8px; flex-wrap:wrap } .row label { color:var(--dim); font-size:14px; display:flex; gap:6px; align-items:center } select { font:inherit; color:inherit; background:var(--bg); border:1px solid var(--line); border-radius:6px; padding:2px 4px } .sp { flex:1 }
+</style>
+</head>
+<body>
+<header><h1 id="name">TITHE</h1><div id="stats" role="status">Connecting to the model</div><button id="new" type="button">New chat</button></header>
+<main id="scroll"><div id="log" aria-live="polite"><p id="empty">Everything runs on this computer. Ask anything to start.</p></div></main>
+<footer><form id="f">
+<textarea id="t" rows="2" placeholder="Message" aria-label="Message" autofocus></textarea>
+<div class="row">
+<label id="modes" title="Small keeps the model compressed on the graphics card. Fast unpacks it when loading." hidden>Mode <select id="mode"><option value="small">Small</option><option value="fast">Fast</option></select></label>
+<label>Answers <select id="temp"><option value="">Normal</option><option value="0.2">Precise</option><option value="1">Creative</option></select></label>
+<label id="thinks" hidden><input type="checkbox" id="think"> Think first</label><span class="sp"></span><button class="main" id="go">Send</button></div>
+</form></footer>
+<script>
+const $ = i => document.getElementById(i), log = $("log"); let msgs = [], busy = null;
+const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const SYM = Object.fromEntries("times × div ÷ cdot · pm ± mp ∓ approx ≈ sim ~ equiv ≡ leq ≤ le ≤ geq ≥ ge ≥ neq ≠ ne ≠ ll ≪ gg ≫ infty ∞ sum ∑ prod ∏ int ∫ partial ∂ nabla ∇ in ∈ notin ∉ subset ⊂ cup ∪ cap ∩ forall ∀ exists ∃ land ∧ lor ∨ neg ¬ oplus ⊕ to → rightarrow → leftarrow ← Rightarrow ⇒ implies ⇒ iff ⇔ Leftrightarrow ⇔ circ ° degree ° ldots … cdots … dots … lfloor ⌊ rfloor ⌋ lceil ⌈ rceil ⌉ langle ⟨ rangle ⟩ mid | alpha α beta β gamma γ delta δ epsilon ε varepsilon ε zeta ζ eta η theta θ kappa κ lambda λ mu μ nu ν xi ξ pi π rho ρ sigma σ tau τ phi φ varphi φ chi χ psi ψ omega ω Gamma Γ Delta Δ Theta Θ Lambda Λ Sigma Σ Phi Φ Psi Ψ Omega Ω".split(" ").reduce((a, x, i, v) => (i % 2 ? a.push([v[i - 1], x]) : 0, a), []));
+const wrap = (a, den) => { a = a.trim(); const t = a.replace(/<[^>]*>/g, ""); return (den ? /^(?:[\d.,]+|[^\d(][^(\s+\-\/=×÷·\\]*)$/ : /^[^\s+\-\/=×÷·\\]+$/).test(t) ? a : `(${a})`; };
+function tex(s) {   // simple LaTeX as readable HTML
+  s = esc(s).replace(/\\\{/g, "\u0003").replace(/\\\}/g, "\u0004").replace(/\\(?:begin|end)\{\w+\*?\}/g, "").replace(/\\\\(?:\[[^\]]*\])?/g, "<br>").replace(/&amp;/g, "").replace(/\\(?:left|right|[bB]igg?[lr]?|displaystyle|limits)(?![A-Za-z])\.?/g, "").replace(/\\q?quad(?![A-Za-z])|\\[,;:! ]/g, " ").replace(/\\_/g, "\u0005").replace(/\\([%$#])/g, "$1").replace(/\^(?:\{\\circ\}|\\circ(?![A-Za-z]))/g, "°");
+  for (let p; p !== s;) { p = s; s = s.replace(/\\(?:text|math)(?:bf|it|rm|sf|bb|cal|tt)?\s*\{([^{}]*)\}|\\(?:operatorname|boxed|hat|vec|bar|overline|underline)\s*\{([^{}]*)\}/g, (_, a, b) => a ?? b).replace(/\\[dt]?frac\s*\{([^{}]*)\}\s*\{([^{}]*)\}(?=([A-Za-z0-9\\(√])?)/g, (_, a, b, next, at, all) => (/[A-Za-z0-9)]/.test(all[at - 1] ?? "") ? " " : "") + (next ? `(${wrap(a)}/${wrap(b, 1)})` : wrap(a) + "/" + wrap(b, 1))).replace(/\\sqrt\s*\{([^{}]*)\}/g, (_, a) => "√" + wrap(a)).replace(/\^\{([^{}]*)\}/g, "<sup>$1</sup>").replace(/_\{([^{}]*)\}/g, "<sub>$1</sub>"); }
+  return s.replace(/\^(\\[A-Za-z]+|[^\s<])/g, "<sup>$1</sup>").replace(/_(\\[A-Za-z]+|[A-Za-z0-9])/g, "<sub>$1</sub>").replace(/\\([A-Za-z]+)/g, (_, w) => SYM[w] ?? w).replace(/[{}]/g, "").replace(/\u0003/g, "{").replace(/\u0004/g, "}").replace(/\u0005/g, "_");
+}
+const inl = s => { const c = [], hold = h => "\u0001" + (c.push(h) - 1) + "\u0001"; return esc(s.replace(/`([^`]+)`/g, (_, x) => hold(`<code>${esc(x)}</code>`)).replace(/\$\$(.+?)\$\$|\$(?!\s)([^$\u0001]*[^$\s\u0001\\])\$(?!\d)/g, (_, a, b) => hold(`<span class=tx>${tex(a ?? b)}</span>`))).replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>").replace(/(^|[\s(])\*([^*\s][^*]*)\*/g, "$1<i>$2</i>").replace(/\u0001(\d+)\u0001/g, (_, i) => c[i]); };
+const rule = /^\s*\|[\s:|-]+\|\s*$/;
+function md(s) {
+  let h = "", think = s.match(/^\s*<think>\n?([\s\S]*?)(<\/think>|$)/);
+  if (think) { h += `<details${think[2] ? "" : " open"}><summary>Thinking</summary>${esc(think[1])}</details>`; s = s.slice(think[0].length); }
+  s.split(/(```[\s\S]*?(?:```|$))/).forEach(part => {
+    if (part.startsWith("```")) { h += "<pre><button type=button class=cp>Copy</button><code>" + esc(part.replace(/^```[^\n]*\n?/, "").replace(/```$/, "")) + "</code></pre>"; return; }
+    const one = (_, x) => "$$" + x.trim().replace(/\s*\n\s*/g, " ") + "$$"; part = part.replace(/\\\[([\s\S]+?)\\\]/g, one).replace(/\\\((.+?)\\\)/g, (_, x) => "$" + x.trim() + "$").replace(/\$\$([\s\S]+?)\$\$/g, one);
+    let list = null; const close = () => { if (list) { h += `</${list}>`; list = null; } };
+    part.split("\n").forEach((l, i, all) => {
+      let m;
+      if (/^\s*\|.*\|\s*$/.test(l)) { if (list !== "table") { close(); h += "<table>"; list = "table"; } if (!rule.test(l)) { const c = rule.test(all[i + 1] || "") ? "th" : "td"; h += "<tr>" + l.trim().slice(1, -1).split("|").map(x => `<${c}>${inl(x.trim())}</${c}>`).join("") + "</tr>"; } }
+      else if (/^\s*([-*_])(\s*\1){2,}\s*$/.test(l)) { close(); h += "<hr>"; }
+      else if (m = l.match(/^\s*(?:[-*•]|(\d+)[.)])\s+(.*)/)) { const k = m[1] ? "ol" : "ul"; if (list !== k) { close(); h += m[1] ? `<ol start="${m[1]}">` : "<ul>"; list = k; } h += `<li>${inl(m[2])}</li>`; }
+      else if (m = l.match(/^#{1,6}\s+(.*)/)) { close(); h += `<h3>${inl(m[1])}</h3>`; }
+      else if (l.trim()) { close(); h += `<p>${inl(l)}</p>`; }
+    }); close();
+  }); return h;
+}
+const down = () => { const s = $("scroll"); if (s.scrollHeight - s.scrollTop - s.clientHeight < 160) s.scrollTop = s.scrollHeight; };
+function bubble(c) { $("empty")?.remove(); const d = document.createElement("div"); d.className = c; log.append(d); return d; }
+async function post(job, each) {   // one JSON line per piece of the answer
+  busy = new AbortController();
+  const res = await fetch("/chat", {method: "POST", body: JSON.stringify(job), signal: busy.signal}), rd = res.body.getReader(), dec = new TextDecoder(); let buf = "";
+  for (;;) { const {done, value} = await rd.read(); if (done) break; buf += dec.decode(value, {stream: true}); const ls = buf.split("\n"); buf = ls.pop(); ls.forEach(l => each(JSON.parse(l))); }
+}
+async function send() {
+  const text = $("t").value.trim(); if (busy) { busy.abort(); return; } if (!text) return;
+  msgs.push({role: "user", content: text}); bubble("u").append(text); $("t").value = ""; const a = bubble("m"), all = msgs; let r = "", bad = ""; a.textContent = "Reading"; $("scroll").scrollTop = 1e9; $("go").textContent = "Stop"; $("mode").disabled = true;
+  try { await post({messages: msgs, think: $("think").checked, temperature: $("temp").value ? +$("temp").value : null}, o => { if (o.t) { r += o.t; a.innerHTML = md(r); down(); } if (o.p) a.textContent = `Reading, ${o.p}%`; if (o.e) bad = o.e; }); }
+  catch (e) { if (e.name !== "AbortError") bad = "The model stopped responding. Check the TITHE window, then send again."; else if (!r) a.textContent = "Stopped."; }
+  if (bad) { if (!r) a.textContent = ""; a.insertAdjacentHTML("beforeend", `<p class="err">${esc(bad)}</p>`); }
+  if (r) all.push({role: "assistant", content: r.replace(/^\s*<think>[\s\S]*?(<\/think>\s*|$)/, "")}); else all.pop();   // a question without an answer would confuse the model
+  busy = null; $("go").textContent = "Send"; $("mode").disabled = false; $("t").focus(); stats();
+}
+$("mode").onchange = async () => {
+  const want = $("mode").value; $("mode").disabled = $("go").disabled = true; $("stats").textContent = "Loading the model again"; let bad = "";
+  try { await post({mode: want}, o => { if (o.e) bad = o.e; }); } catch { bad = "The model stopped responding. Check the TITHE window."; }
+  busy = null; $("mode").disabled = $("go").disabled = false; await stats(true); if (!bad && $("mode").value !== want) bad = "Unpacked, the model does not fit the graphics card right now. It stays in Small mode. Close other programs that use the card and try again.";
+  if (bad) bubble("m").innerHTML = `<p class="err">${esc(bad)}</p>`; down();
+};
+$("f").onsubmit = e => { e.preventDefault(); send(); }; $("t").onkeydown = e => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); if (!busy) send(); } };
+$("new").onclick = () => { busy?.abort(); msgs = []; log.innerHTML = ""; $("t").focus(); };
+const n0 = x => Math.round(x).toLocaleString("en");
+async function stats(now) {
+  try {
+    const s = await (await fetch("/stats")).json(); document.title = s.name; $("name").textContent = s.name; $("modes").hidden = !s.modes; $("thinks").hidden = !s.think; if (s.loading) return; if (now === true || document.activeElement !== $("mode")) $("mode").value = s.mode;
+    $("stats").textContent = [s.file ? `${n0(s.file / 1e6)} MB file` : "", s.memory ? `${n0(s.memory / 2 ** 20)} MB graphics memory` : "", s.tokens ? `${s.tokens.toFixed(s.tokens < 10 ? 1 : 0)} tokens/s` : "", s.used ? `${n0(s.used)} of ${n0(s.room)} tokens used` : "", s.modes ? "" : "runs in PyTorch"].filter(Boolean).join("  ·  ");
+  } catch { $("stats").textContent = "The model is not running. Start the chat again."; }
+}
+log.onclick = e => { const b = e.target.closest(".cp"); if (b) navigator.clipboard.writeText(b.nextElementSibling.textContent).then(() => { b.textContent = "Copied"; setTimeout(() => b.textContent = "Copy", 1500); }); };
+stats(); setInterval(stats, 3000);
+</script>
+</body>
+</html>
